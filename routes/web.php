@@ -5,6 +5,8 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CantinaController;
 use App\Http\Controllers\CarrinhoController;
 use App\Http\Controllers\PedidoController;
+use App\Http\Controllers\DashboardController;
+
 
 // Página principal do cardápio
 Route::get('/', [CantinaController::class, 'index'])->name('cantina');
@@ -24,3 +26,7 @@ Route::delete('/carrinho/remover/{id}', [CarrinhoController::class, 'remover'])
 // Finalizar pedido
 Route::post('/pedido/finalizar', [PedidoController::class, 'finalizar'])
     ->name('pedido.finalizar');
+    
+Route::get('/dashboard', [DashboardController::class, 'index'])
+    ->middleware('auth')
+    ->name('dashboard');
