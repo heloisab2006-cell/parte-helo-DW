@@ -27,7 +27,6 @@ Route::delete('/carrinho/remover/{id}', [CarrinhoController::class, 'remover'])
 Route::post('/pedido/finalizar', [PedidoController::class, 'finalizar'])
     ->name('pedido.finalizar');
 
-    Route::get('/dashboard', [DashboardController::class, 'index'])
-    ->middleware('auth')
-    ->name('dashboard');
+Route::get('/dashboard', [DashboardController::class, 'index']);
 // Adicionar teste d0 teste 
+Route::get('/dashboard/dados', [DashboardController::class, 'dados']);
